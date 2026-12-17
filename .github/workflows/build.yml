@@ -1,4 +1,3 @@
-
 name: MH BUS SIMULATOR Build Test
 
 on:
@@ -10,25 +9,30 @@ on:
 
 jobs:
   validate:
-    name: Validate Godot Project
+    name: Godot 4.8 Validation
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Install Godot
+      - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y godot
+          sudo apt-get install -y wget unzip
+
+      - name: Download Godot 4.8
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+          sudo mv Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
 
       - name: Check Godot version
         run: godot --version
 
-      - name: Import and Validate
-        run: |
-          godot --headless --editor --path . --quit
+      - name: Import and validate project
+        run: godot --headless --editor --path . --quit
 
-      - name: Run Main Scene
-        run: |
-          godot --headless --path . --quit-after 5
+      - name: Run main scene
+        run: godot --headless --path . --quit-after 5
