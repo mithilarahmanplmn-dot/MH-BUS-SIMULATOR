@@ -1,0 +1,34 @@
+
+name: MH BUS SIMULATOR Build Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate Godot Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y godot
+
+      - name: Check Godot version
+        run: godot --version
+
+      - name: Import and Validate
+        run: |
+          godot --headless --editor --path . --quit
+
+      - name: Run Main Scene
+        run: |
+          godot --headless --path . --quit-after 5
