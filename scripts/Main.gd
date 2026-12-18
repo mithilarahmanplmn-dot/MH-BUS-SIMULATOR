@@ -38,6 +38,12 @@ var gear_status_label: Label
 var rpm_status_label: Label
 var gear_mode_button: Button
 
+# Work 18: World Country Selection
+var countries: Array = []
+var selected_country: Dictionary = {}
+var country_search: LineEdit
+var country_list_container: VBoxContainer
+
 var gear_speed_limits: Array[float] = [
     0.0,
     8.33, 13.89, 19.44, 25.0, 30.56,
@@ -829,7 +835,135 @@ func _on_garage_pressed():
     show_info_page("GARAGE", "BUS COLLECTION AND CUSTOMIZATION")
 
 func _on_map_select_pressed():
-    show_info_page("MAP SELECT", "BANGLADESH • INDIA • WORLD")
+    show_country_selection()
+
+
+func show_country_selection():
+    clear_menu()
+    countries.clear()
+    selected_country.clear()
+
+    var file = FileAccess.open(
+        "res://scripts/data/countries.json",
+        FileAccess.READ
+    )
+
+    if file == null:
+        add_menu_title("WORLD MAP", "COUNTRY DATA FILE NOT FOUND")
+        add_menu_button("BACK TO MAIN MENU", show_main_menu)
+        return
+
+    var parsed = JSON.parse_string(file.get_as_text())
+
+    if not parsed is Array:
+        add_menu_title("WORLD MAP", "INVALID COUNTRY DATA")
+        add_menu_button("BACK TO MAIN MENU", show_main_menu)
+        return
+
+    countries = parsed
+
+    add_menu_title(
+        "WORLD COUNTRY SELECT",
+        str(countries.size()) + " COUNTRIES • HIGH QUALITY MAPS"
+    )
+
+    country_search = LineEdit.new()
+    country_search.placeholder_text = "Search country..."
+    country_search.custom_minimum_size.y = 46
+    country_search.add_theme_font_size_override("font_size", 18)
+    menu_stack.add_child(country_search)
+
+    var scroll = ScrollContainer.new()
+    scroll.custom_minimum_size = Vector2(0, 330)
+    scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    menu_stack.add_child(scroll)
+
+    country_list_container = VBoxContainer.new()
+    country_list_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    country_list_container.add_theme_constant_override("separation", 6)
+    scroll.add_child(country_list_container)
+
+    country_search.text_changed.connect(_refresh_country_list)
+    _refresh_country_list("")
+
+    add_menu_button("BACK TO MAIN MENU", show_main_menu)
+
+
+func _refresh_country_list(query: String):
+    if country_list_container == null:
+        return
+
+    for child in country_list_container.get_children():
+        country_list_container.remove_child(child)
+        child.queue_free()
+
+    var search_text = query.strip_edges().to_lower()
+    var result_count = 0
+
+    for country in countries:
+        var country_name = str(country.get("name", ""))
+        var country_code = str(country.get("code", ""))
+
+        if (
+            search_text != ""
+            and not country_name.to_lower().contains(search_text)
+            and not country_code.to_lower().contains(search_text)
+        ):
+            continue
+
+        var button = Button.new()
+        button.text = country_name + "   [" + country_code + "]"
+        button.custom_minimum_size = Vector2(0, 44)
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        button.add_theme_font_size_override("font_size", 16)
+        button.pressed.connect(
+            _on_country_selected.bind(country)
+        )
+        country_list_container.add_child(button)
+        result_count += 1
+
+    if result_count == 0:
+        var empty_label = Label.new()
+        empty_label.text = "No country found."
+        empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        country_list_container.add_child(empty_label)
+
+
+func _on_country_selected(country: Dictionary):
+    selected_country = country.duplicate()
+    show_country_details()
+
+
+func show_country_details():
+    clear_menu()
+
+    var country_name = str(selected_country.get("name", "Unknown"))
+    var country_code = str(selected_country.get("code", "--"))
+
+    add_menu_title(
+        country_name.to_upper(),
+        "COUNTRY CODE: " + country_code
+    )
+
+    var details = Label.new()
+    details.text = (
+        "WORLD MAP\n\n"
+        + "QUALITY: HIGH QUALITY TARGET\n"
+        + "MAP PACK TARGET: UP TO 20 MB\n"
+        + "STATUS: NOT INSTALLED\n\n"
+        + "Map content will be added in a future update."
+    )
+    details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    details.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    details.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    details.add_theme_font_size_override("font_size", 17)
+    menu_stack.add_child(details)
+
+    add_menu_button("BACK TO COUNTRIES", show_country_selection)
+    add_menu_button("BACK TO MAIN MENU", show_main_menu)
+
 
 func _on_settings_pressed():
     show_info_page("SETTINGS", "GRAPHICS • AUDIO • CONTROLS")
