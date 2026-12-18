@@ -28,6 +28,21 @@ var drive_speed: float = 0.0
 var max_speed: float = 55.56
 var acceleration: float = 3.333
 var brake_deceleration: float = 12.0
+
+# Work 17: 10-speed gearbox and engine RPM
+var current_gear: int = 1
+var automatic_gearbox: bool = true
+var engine_rpm: float = 800.0
+var gear_controls_panel: PanelContainer
+var gear_status_label: Label
+var rpm_status_label: Label
+var gear_mode_button: Button
+
+var gear_speed_limits: Array[float] = [
+    0.0,
+    8.33, 13.89, 19.44, 25.0, 30.56,
+    36.11, 41.67, 47.22, 52.78, 55.56
+]
 var steering_speed: float = 1.5
 
 var driving_enabled: bool = false
@@ -624,6 +639,7 @@ func create_camera():
     camera_layer.add_child(camera_button)
     camera_button.visible = false
     _create_seat_controls(camera_layer)
+    _create_gear_controls(camera_layer)
 
 
 func _make_bus_camera(camera_name: String, camera_position: Vector3,
@@ -832,14 +848,34 @@ func _physics_process(delta):
         - Input.get_action_strength("left")
     )
 
-    if Input.is_action_pressed("brake"):
-        drive_speed = move_toward(drive_speed, 0.0, brake_deceleration * delta)
-    elif throttle > 0:
-        drive_speed = move_toward(drive_speed, max_speed, acceleration * delta)
-    elif reverse > 0:
-        drive_speed = move_toward(drive_speed, -3.333, acceleration * delta)
+    if reverse > 0.0:
+        if abs(drive_speed) < 0.5:
+            drive_speed = move_toward(
+                drive_speed, -3.333, acceleration * delta
+            )
+        else:
+            drive_speed = move_toward(
+                drive_speed, -3.333, brake_deceleration * delta
+            )
+    elif Input.is_action_pressed("brake"):
+        drive_speed = move_toward(
+            drive_speed, 0.0, brake_deceleration * delta
+        )
+    elif throttle > 0.0 and current_gear > 0:
+        if automatic_gearbox:
+            _update_automatic_gear()
+
+        var gear_limit = gear_speed_limits[current_gear]
+        var gear_acceleration = acceleration * (
+            1.0 - float(current_gear - 1) * 0.045
+        )
+        drive_speed = move_toward(
+            drive_speed, gear_limit, gear_acceleration * delta
+        )
     else:
-        drive_speed = move_toward(drive_speed, 0.0, acceleration * 0.4 * delta)
+        drive_speed = move_toward(
+            drive_speed, 0.0, acceleration * 0.4 * delta
+        )
 
     if abs(drive_speed) > 0.2:
         var direction_factor = 1.0 if drive_speed > 0 else -1.0
@@ -852,6 +888,141 @@ func _physics_process(delta):
     bus.velocity.z = forward_direction.z * drive_speed
     bus.velocity.y = 0.0
     bus.move_and_slide()
+
+    _update_engine_rpm()
+    _update_gear_display()
+
+
+func _create_gear_controls(parent: CanvasLayer):
+    gear_controls_panel = PanelContainer.new()
+    gear_controls_panel.name = "GearboxControls"
+    gear_controls_panel.anchor_left = 1.0
+    gear_controls_panel.anchor_right = 1.0
+    gear_controls_panel.anchor_top = 0.0
+    gear_controls_panel.anchor_bottom = 0.0
+    gear_controls_panel.offset_left = -210
+    gear_controls_panel.offset_right = -12
+    gear_controls_panel.offset_top = 16
+    gear_controls_panel.offset_bottom = 250
+    parent.add_child(gear_controls_panel)
+
+    var layout = VBoxContainer.new()
+    layout.add_theme_constant_override("separation", 5)
+    gear_controls_panel.add_child(layout)
+
+    gear_status_label = Label.new()
+    gear_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    gear_status_label.add_theme_font_size_override("font_size", 22)
+    layout.add_child(gear_status_label)
+
+    rpm_status_label = Label.new()
+    rpm_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    rpm_status_label.add_theme_font_size_override("font_size", 17)
+    layout.add_child(rpm_status_label)
+
+    var up_button = Button.new()
+    up_button.text = "GEAR UP  +"
+    up_button.custom_minimum_size = Vector2(175, 38)
+    up_button.pressed.connect(_gear_up)
+    layout.add_child(up_button)
+
+    var down_button = Button.new()
+    down_button.text = "GEAR DOWN  -"
+    down_button.custom_minimum_size = Vector2(175, 38)
+    down_button.pressed.connect(_gear_down)
+    layout.add_child(down_button)
+
+    var neutral_button = Button.new()
+    neutral_button.text = "N / NEUTRAL"
+    neutral_button.custom_minimum_size = Vector2(175, 38)
+    neutral_button.pressed.connect(_toggle_neutral)
+    layout.add_child(neutral_button)
+
+    gear_mode_button = Button.new()
+    gear_mode_button.custom_minimum_size = Vector2(175, 38)
+    gear_mode_button.pressed.connect(_toggle_gear_mode)
+    layout.add_child(gear_mode_button)
+
+    gear_controls_panel.visible = false
+    _update_gear_display()
+
+
+func _gear_up():
+    automatic_gearbox = false
+    current_gear = clampi(current_gear + 1, 1, 10)
+    _update_gear_display()
+
+
+func _gear_down():
+    automatic_gearbox = false
+    current_gear = clampi(current_gear - 1, 1, 10)
+    _update_gear_display()
+
+
+func _toggle_neutral():
+    if abs(drive_speed) > 0.5:
+        return
+
+    if current_gear == 0:
+        current_gear = 1
+    else:
+        current_gear = 0
+
+    _update_gear_display()
+
+
+func _toggle_gear_mode():
+    automatic_gearbox = not automatic_gearbox
+    _update_gear_display()
+
+
+func _update_automatic_gear():
+    var speed = abs(drive_speed)
+
+    if (
+        current_gear < 10
+        and speed >= gear_speed_limits[current_gear] * 0.92
+    ):
+        current_gear += 1
+    elif (
+        current_gear > 1
+        and speed < gear_speed_limits[current_gear - 1] * 0.55
+    ):
+        current_gear -= 1
+
+
+func _update_engine_rpm():
+    var speed = abs(drive_speed)
+    var reference_speed = 8.33
+
+    if current_gear > 0:
+        reference_speed = gear_speed_limits[current_gear]
+
+    var load = clampf(speed / maxf(reference_speed, 1.0), 0.0, 1.0)
+    engine_rpm = lerpf(800.0, 2400.0, load)
+
+    if Input.is_action_pressed("accelerate") and speed < 0.5:
+        engine_rpm = 1100.0
+
+
+func _update_gear_display():
+    if gear_status_label == null:
+        return
+
+    var gear_text = str(current_gear)
+    if Input.is_action_pressed("reverse") and driving_enabled:
+        gear_text = "R"
+    elif current_gear == 0:
+        gear_text = "N"
+
+    gear_status_label.text = "GEAR: " + gear_text
+    rpm_status_label.text = "ENGINE RPM: " + str(int(engine_rpm))
+
+    if gear_mode_button != null:
+        gear_mode_button.text = (
+            "MODE: AUTO" if automatic_gearbox else "MODE: MANUAL"
+        )
+
 
 func _process(delta):
     if bus == null or camera == null:
@@ -870,6 +1041,10 @@ func _process(delta):
 
     if camera_button != null:
         camera_button.visible = driving_enabled
+
+    if gear_controls_panel != null:
+        gear_controls_panel.visible = driving_enabled
+        _update_gear_display()
 
 func make_box(parent: Node3D, object_name: String,
         position: Vector3, dimensions: Vector3, color: Color):
