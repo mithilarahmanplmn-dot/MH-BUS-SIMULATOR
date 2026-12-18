@@ -2,6 +2,20 @@ extends Node3D
 
 var bus: CharacterBody3D
 var camera: Camera3D
+var third_person_camera: Camera3D
+var cockpit_camera: Camera3D
+var passenger_camera: Camera3D
+var reverse_camera: Camera3D
+var camera_button: Button
+
+const CAMERA_THIRD_PERSON = 0
+const CAMERA_COCKPIT = 1
+const CAMERA_PASSENGER = 2
+const CAMERA_REVERSE = 3
+
+var camera_mode: int = CAMERA_THIRD_PERSON
+var last_camera_mode: int = CAMERA_THIRD_PERSON
+var reverse_active: bool = false
 
 var drive_speed: float = 0.0
 var max_speed: float = 35.0
@@ -416,12 +430,102 @@ func make_cylinder(parent: Node3D, object_name: String,
 
 
 func create_camera():
-    camera = Camera3D.new()
-    camera.name = "ThirdPersonCamera"
-    camera.position = Vector3(0, 8, 14)
-    camera.current = true
-    add_child(camera)
-    camera.look_at(bus.global_position + Vector3(0, 1.5, 0))
+    third_person_camera = _make_bus_camera(
+        "ThirdPersonCamera",
+        Vector3(0, 8, 14),
+        Vector3(0, 1.5, 0)
+    )
+
+    cockpit_camera = _make_bus_camera(
+        "CockpitCamera",
+        Vector3(0.78, 2.48, -2.35),
+        Vector3(0.78, 2.35, -20)
+    )
+
+    passenger_camera = _make_bus_camera(
+        "PassengerCamera",
+        Vector3(0, 2.65, -1.7),
+        Vector3(0, 2.1, 3.5)
+    )
+
+    reverse_camera = _make_bus_camera(
+        "ReverseCamera",
+        Vector3(0, 3.2, 4.8),
+        Vector3(0, 2.5, 18)
+    )
+
+    camera = third_person_camera
+    camera.make_current()
+
+    var camera_layer = CanvasLayer.new()
+    camera_layer.name = "CameraControlsLayer"
+    add_child(camera_layer)
+
+    camera_button = Button.new()
+    camera_button.name = "CameraSwitchButton"
+    camera_button.text = "CAMERA: THIRD PERSON"
+    camera_button.custom_minimum_size = Vector2(170, 48)
+    camera_button.set_anchors_and_offsets_preset(
+        Control.PRESET_BOTTOM_RIGHT
+    )
+    camera_button.offset_left = -190
+    camera_button.offset_top = -85
+    camera_button.offset_right = -20
+    camera_button.offset_bottom = -25
+    camera_button.add_theme_font_size_override("font_size", 14)
+    camera_button.pressed.connect(_cycle_camera_mode)
+    camera_layer.add_child(camera_button)
+    camera_button.visible = false
+
+
+func _make_bus_camera(camera_name: String, camera_position: Vector3,
+        target: Vector3) -> Camera3D:
+    var new_camera = Camera3D.new()
+    new_camera.name = camera_name
+    new_camera.position = camera_position
+    bus.add_child(new_camera)
+    new_camera.look_at(target)
+    return new_camera
+
+
+func _cycle_camera_mode():
+    if reverse_active:
+        return
+
+    var next_mode = (camera_mode + 1) % 3
+    _set_camera_mode(next_mode)
+
+
+func _set_camera_mode(new_mode: int, remember: bool = true):
+    camera_mode = new_mode
+
+    if remember and new_mode != CAMERA_REVERSE:
+        last_camera_mode = new_mode
+
+    var body = bus.get_node_or_null("BusBody")
+    var windshield = bus.get_node_or_null("FrontWindshield")
+
+    if body != null:
+        body.visible = new_mode != CAMERA_COCKPIT and new_mode != CAMERA_PASSENGER
+
+    if windshield != null:
+        windshield.visible = new_mode != CAMERA_COCKPIT and new_mode != CAMERA_PASSENGER
+
+    match new_mode:
+        CAMERA_THIRD_PERSON:
+            camera = third_person_camera
+            camera_button.text = "CAMERA: THIRD PERSON"
+        CAMERA_COCKPIT:
+            camera = cockpit_camera
+            camera_button.text = "CAMERA: COCKPIT"
+        CAMERA_PASSENGER:
+            camera = passenger_camera
+            camera_button.text = "CAMERA: PASSENGER"
+        CAMERA_REVERSE:
+            camera = reverse_camera
+            camera_button.text = "CAMERA: REVERSE"
+
+    camera.make_current()
 
 func create_main_menu():
     var canvas = CanvasLayer.new()
@@ -595,10 +699,22 @@ func _physics_process(delta):
     bus.move_and_slide()
 
 func _process(delta):
-    if camera != null and bus != null:
-        var target = bus.global_position + Vector3(0, 8, 14)
-        camera.global_position = camera.global_position.lerp(target, 3.0 * delta)
-        camera.look_at(bus.global_position + Vector3(0, 1.5, 0))
+    if bus == null or camera == null:
+        return
+
+    var reversing = driving_enabled and (
+        Input.is_action_pressed("reverse") or drive_speed < -0.1
+    )
+
+    if reversing and not reverse_active:
+        reverse_active = true
+        _set_camera_mode(CAMERA_REVERSE, false)
+    elif not reversing and reverse_active:
+        reverse_active = false
+        _set_camera_mode(last_camera_mode, false)
+
+    if camera_button != null:
+        camera_button.visible = driving_enabled
 
 func make_box(parent: Node3D, object_name: String,
         position: Vector3, dimensions: Vector3, color: Color):
