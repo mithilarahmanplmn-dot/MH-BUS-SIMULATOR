@@ -95,37 +95,95 @@ func create_bus():
     collision.position.y = 1.8
     bus.add_child(collision)
 
+    # Main body
     make_box(bus, "BusBody",
         Vector3(0, 1.8, 0),
         Vector3(2.8, 3.5, 8),
-        Color(0.85, 0.08, 0.06))
+        Color(0.82, 0.06, 0.045))
 
+    # Front and rear glass
     make_box(bus, "FrontWindshield",
         Vector3(0, 2.85, -3.96),
         Vector3(2.35, 1.15, 0.06),
-        Color(0.08, 0.25, 0.38))
+        Color(0.025, 0.12, 0.19))
 
     make_box(bus, "RearWindow",
         Vector3(0, 2.8, 3.96),
         Vector3(2.35, 1.1, 0.06),
-        Color(0.08, 0.25, 0.38))
+        Color(0.025, 0.12, 0.19))
 
+    # Side windows and window pillars
     for side in [-1.0, 1.0]:
-        make_box(bus, "SideWindow",
-            Vector3(side * 1.42, 2.8, 0),
-            Vector3(0.06, 1.1, 5.8),
-            Color(0.08, 0.25, 0.38))
+        for z in [-2.35, -0.85, 0.65, 2.15]:
+            make_box(bus, "SideWindow",
+                Vector3(side * 1.415, 2.8, z),
+                Vector3(0.055, 1.05, 1.35),
+                Color(0.025, 0.13, 0.20))
 
+        for z in [-3.05, -1.6, -0.1, 1.4, 3.0]:
+            make_box(bus, "WindowPillar",
+                Vector3(side * 1.44, 2.8, z),
+                Vector3(0.08, 1.25, 0.10),
+                Color(0.72, 0.035, 0.025))
+
+    # Premium side stripes
+    for side in [-1.0, 1.0]:
+        make_box(bus, "GoldenSideStripe",
+            Vector3(side * 1.415, 1.72, 0),
+            Vector3(0.035, 0.12, 7.65),
+            Color(1.0, 0.72, 0.12))
+
+        make_box(bus, "LowerSideStripe",
+            Vector3(side * 1.415, 1.45, 0),
+            Vector3(0.035, 0.055, 7.65),
+            Color(0.95, 0.95, 0.95))
+
+    # Front grille
+    make_box(bus, "FrontGrille",
+        Vector3(0, 1.05, -4.035),
+        Vector3(1.25, 0.48, 0.07),
+        Color(0.035, 0.045, 0.055))
+
+    for i in range(7):
+        make_box(bus, "GrilleSlat",
+            Vector3(-0.52 + i * 0.173, 1.05, -4.08),
+            Vector3(0.035, 0.38, 0.025),
+            Color(0.55, 0.58, 0.62))
+
+    # Bumpers
     make_box(bus, "FrontBumper",
         Vector3(0, 0.45, -4.08),
         Vector3(2.8, 0.5, 0.3),
-        Color(0.08, 0.08, 0.08))
+        Color(0.055, 0.06, 0.07))
 
     make_box(bus, "RearBumper",
         Vector3(0, 0.45, 4.08),
         Vector3(2.8, 0.5, 0.3),
-        Color(0.08, 0.08, 0.08))
+        Color(0.055, 0.06, 0.07))
 
+    # Headlights and indicators
+    for side in [-1.0, 1.0]:
+        make_box(bus, "Headlight",
+            Vector3(side * 0.98, 0.92, -4.12),
+            Vector3(0.58, 0.34, 0.09),
+            Color(1.0, 0.94, 0.68))
+
+        make_box(bus, "FrontIndicator",
+            Vector3(side * 1.22, 0.65, -4.12),
+            Vector3(0.22, 0.13, 0.08),
+            Color(1.0, 0.48, 0.04))
+
+        make_box(bus, "RearTailLight",
+            Vector3(side * 1.12, 1.0, 4.08),
+            Vector3(0.42, 0.65, 0.09),
+            Color(0.8, 0.025, 0.02))
+
+        make_box(bus, "RearReverseLight",
+            Vector3(side * 1.12, 0.55, 4.08),
+            Vector3(0.35, 0.18, 0.09),
+            Color(0.9, 0.9, 0.82))
+
+    # Wheels, rims and hubs
     for side in [-1.0, 1.0]:
         for z in [-2.5, 2.5]:
             var wheel = MeshInstance3D.new()
@@ -138,16 +196,82 @@ func create_bus():
             wheel.rotation_degrees.z = 90
             wheel.position = Vector3(side * 1.48, 0.65, z)
 
-            var material = StandardMaterial3D.new()
-            material.albedo_color = Color(0.035, 0.035, 0.035)
-            wheel.material_override = material
+            var tire_material = StandardMaterial3D.new()
+            tire_material.albedo_color = Color(0.025, 0.025, 0.03)
+            wheel.material_override = tire_material
             bus.add_child(wheel)
 
+            make_cylinder(bus, "WheelRim",
+                0.32, 0.08,
+                Color(0.62, 0.66, 0.7),
+                Vector3(side * 1.68, 0.65, z),
+                Vector3(0, 0, 90))
+
+            make_cylinder(bus, "WheelHub",
+                0.12, 0.10,
+                Color(0.18, 0.2, 0.23),
+                Vector3(side * 1.74, 0.65, z),
+                Vector3(0, 0, 90))
+
+    # Side mirrors and supports
     for side in [-1.0, 1.0]:
-        make_box(bus, "Headlight",
-            Vector3(side * 0.95, 0.85, -4.12),
-            Vector3(0.55, 0.3, 0.08),
-            Color(1.0, 0.95, 0.65))
+        make_box(bus, "MirrorSupport",
+            Vector3(side * 1.58, 2.55, -3.35),
+            Vector3(0.10, 0.10, 0.55),
+            Color(0.06, 0.06, 0.07))
+
+        make_box(bus, "SideMirror",
+            Vector3(side * 1.72, 2.65, -3.55),
+            Vector3(0.16, 0.42, 0.32),
+            Color(0.08, 0.11, 0.14))
+
+    # Roof AC units
+    for z in [-1.5, 1.5]:
+        make_box(bus, "RoofAC",
+            Vector3(0, 3.62, z),
+            Vector3(1.5, 0.22, 1.05),
+            Color(0.72, 0.76, 0.8))
+
+        make_box(bus, "ACVent",
+            Vector3(0, 3.75, z),
+            Vector3(0.9, 0.035, 0.55),
+            Color(0.18, 0.2, 0.23))
+
+    # Front roof destination panel
+    make_box(bus, "DestinationPanel",
+        Vector3(0, 3.38, -3.91),
+        Vector3(1.5, 0.30, 0.08),
+        Color(0.025, 0.035, 0.045))
+
+    # Rear engine ventilation
+    for i in range(5):
+        make_box(bus, "RearVent",
+            Vector3(-0.5 + i * 0.25, 2.2, 4.045),
+            Vector3(0.12, 0.65, 0.045),
+            Color(0.12, 0.13, 0.15))
+
+
+func make_cylinder(parent: Node3D, object_name: String,
+        radius: float, height: float, color: Color,
+        position: Vector3, rotation: Vector3):
+
+    var item = MeshInstance3D.new()
+    item.name = object_name
+
+    var mesh = CylinderMesh.new()
+    mesh.top_radius = radius
+    mesh.bottom_radius = radius
+    mesh.height = height
+    item.mesh = mesh
+
+    var material = StandardMaterial3D.new()
+    material.albedo_color = color
+    item.material_override = material
+
+    item.position = position
+    item.rotation = rotation
+    parent.add_child(item)
+
 
 func create_camera():
     camera = Camera3D.new()
