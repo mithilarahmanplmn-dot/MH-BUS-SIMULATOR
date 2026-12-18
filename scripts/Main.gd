@@ -17,6 +17,7 @@ func _ready():
     setup_controls()
     create_world()
     create_bus()
+    create_bus_interior()
     create_camera()
     create_main_menu()
 
@@ -250,6 +251,147 @@ func create_bus():
             Vector3(0.12, 0.65, 0.045),
             Color(0.12, 0.13, 0.15))
 
+
+
+func create_bus_interior():
+    # Interior floor
+    make_box(bus, "InteriorFloor",
+        Vector3(0, 0.12, 0),
+        Vector3(2.45, 0.12, 7.55),
+        Color(0.12, 0.14, 0.16))
+
+    # Ceiling lining
+    make_box(bus, "InteriorCeiling",
+        Vector3(0, 3.30, 0),
+        Vector3(2.45, 0.10, 7.55),
+        Color(0.78, 0.80, 0.82))
+
+    # Driver cockpit dashboard
+    make_box(bus, "DriverDashboard",
+        Vector3(0.45, 1.85, -3.30),
+        Vector3(1.75, 0.48, 0.48),
+        Color(0.055, 0.075, 0.09))
+
+    make_box(bus, "DashboardTop",
+        Vector3(0.45, 2.12, -3.28),
+        Vector3(1.78, 0.07, 0.50),
+        Color(0.12, 0.14, 0.16))
+
+    # Instrument display
+    make_box(bus, "DigitalSpeedometer",
+        Vector3(0.72, 2.02, -3.045),
+        Vector3(0.55, 0.27, 0.035),
+        Color(0.015, 0.12, 0.16))
+
+    make_box(bus, "RPMDisplay",
+        Vector3(0.15, 2.02, -3.045),
+        Vector3(0.38, 0.25, 0.035),
+        Color(0.02, 0.09, 0.13))
+
+    # Steering column
+    make_cylinder(bus, "SteeringColumn",
+        0.07, 0.48,
+        Color(0.12, 0.13, 0.15),
+        Vector3(0.78, 1.98, -2.90),
+        Vector3(0.35, 0, 0))
+
+    # Steering wheel: four connected rim sections
+    make_box(bus, "SteeringWheelTop",
+        Vector3(0.78, 2.28, -2.88),
+        Vector3(0.62, 0.065, 0.065),
+        Color(0.025, 0.03, 0.035))
+
+    make_box(bus, "SteeringWheelBottom",
+        Vector3(0.78, 1.91, -2.88),
+        Vector3(0.62, 0.065, 0.065),
+        Color(0.025, 0.03, 0.035))
+
+    make_box(bus, "SteeringWheelLeft",
+        Vector3(0.48, 2.095, -2.88),
+        Vector3(0.065, 0.38, 0.065),
+        Color(0.025, 0.03, 0.035))
+
+    make_box(bus, "SteeringWheelRight",
+        Vector3(1.08, 2.095, -2.88),
+        Vector3(0.065, 0.38, 0.065),
+        Color(0.025, 0.03, 0.035))
+
+    make_box(bus, "SteeringWheelCenter",
+        Vector3(0.78, 2.095, -2.82),
+        Vector3(0.20, 0.20, 0.09),
+        Color(0.65, 0.08, 0.045))
+
+    # Gear selector
+    make_cylinder(bus, "GearLever",
+        0.035, 0.42,
+        Color(0.18, 0.19, 0.20),
+        Vector3(1.18, 1.65, -2.65),
+        Vector3(0, 0, 0))
+
+    make_box(bus, "GearLeverKnob",
+        Vector3(1.18, 1.88, -2.65),
+        Vector3(0.13, 0.13, 0.13),
+        Color(0.06, 0.07, 0.08))
+
+    # Driver seat
+    make_box(bus, "DriverSeatBase",
+        Vector3(0.78, 0.82, -2.20),
+        Vector3(0.78, 0.20, 0.78),
+        Color(0.12, 0.13, 0.15))
+
+    make_box(bus, "DriverSeatBack",
+        Vector3(0.78, 1.35, -2.48),
+        Vector3(0.78, 1.0, 0.20),
+        Color(0.10, 0.12, 0.15))
+
+    # Passenger seats on both sides
+    for side in [-1.0, 1.0]:
+        for row in range(3):
+            var seat_z = -0.25 + row * 1.45
+            var seat_x = side * 0.72
+
+            make_box(bus, "PassengerSeatCushion",
+                Vector3(seat_x, 0.78, seat_z),
+                Vector3(0.82, 0.18, 0.88),
+                Color(0.12, 0.19, 0.27))
+
+            make_box(bus, "PassengerSeatBack",
+                Vector3(seat_x, 1.28, seat_z + 0.34),
+                Vector3(0.82, 0.95, 0.18),
+                Color(0.10, 0.16, 0.23))
+
+            make_box(bus, "SeatHeadrest",
+                Vector3(seat_x, 1.83, seat_z + 0.34),
+                Vector3(0.48, 0.22, 0.15),
+                Color(0.16, 0.22, 0.29))
+
+    # Interior handrails
+    for x in [-0.48, 0.48]:
+        make_cylinder(bus, "CeilingSupportRail",
+            0.035, 2.45,
+            Color(0.72, 0.74, 0.77),
+            Vector3(x, 2.90, 0.25),
+            Vector3(PI / 2.0, 0, 0))
+
+    # Ceiling LED panels
+    for z in [-2.0, -0.3, 1.4, 2.8]:
+        make_box(bus, "CabinLED",
+            Vector3(0, 3.23, z),
+            Vector3(0.65, 0.035, 0.24),
+            Color(0.85, 0.93, 1.0))
+
+    # Interior side panels
+    for side in [-1.0, 1.0]:
+        make_box(bus, "InteriorSidePanel",
+            Vector3(side * 1.30, 1.75, 0),
+            Vector3(0.08, 1.45, 7.45),
+            Color(0.18, 0.20, 0.23))
+
+    # Front cabin partition
+    make_box(bus, "CabinPartition",
+        Vector3(0, 2.0, -2.0),
+        Vector3(2.35, 1.9, 0.08),
+        Color(0.20, 0.22, 0.25))
 
 func make_cylinder(parent: Node3D, object_name: String,
         radius: float, height: float, color: Color,
