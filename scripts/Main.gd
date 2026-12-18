@@ -25,8 +25,9 @@ var last_camera_mode: int = CAMERA_THIRD_PERSON
 var reverse_active: bool = false
 
 var drive_speed: float = 0.0
-var max_speed: float = 35.0
-var acceleration: float = 12.0
+var max_speed: float = 55.56
+var acceleration: float = 3.333
+var brake_deceleration: float = 12.0
 var steering_speed: float = 1.5
 
 var driving_enabled: bool = false
@@ -832,11 +833,11 @@ func _physics_process(delta):
     )
 
     if Input.is_action_pressed("brake"):
-        drive_speed = move_toward(drive_speed, 0.0, acceleration * 2.0 * delta)
+        drive_speed = move_toward(drive_speed, 0.0, brake_deceleration * delta)
     elif throttle > 0:
         drive_speed = move_toward(drive_speed, max_speed, acceleration * delta)
     elif reverse > 0:
-        drive_speed = move_toward(drive_speed, -12.0, acceleration * delta)
+        drive_speed = move_toward(drive_speed, -3.333, acceleration * delta)
     else:
         drive_speed = move_toward(drive_speed, 0.0, acceleration * 0.4 * delta)
 
