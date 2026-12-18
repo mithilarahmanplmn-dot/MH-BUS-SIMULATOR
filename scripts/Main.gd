@@ -8,11 +8,17 @@ var max_speed: float = 35.0
 var acceleration: float = 12.0
 var steering_speed: float = 1.5
 
+var driving_enabled: bool = false
+var menu_root: Control
+var menu_stack: VBoxContainer
+var menu_status: Label
+
 func _ready():
     setup_controls()
     create_world()
     create_bus()
     create_camera()
+    create_main_menu()
 
 func setup_controls():
     add_key("accelerate", KEY_W)
@@ -151,8 +157,147 @@ func create_camera():
     add_child(camera)
     camera.look_at(bus.global_position + Vector3(0, 1.5, 0))
 
+func create_main_menu():
+    var canvas = CanvasLayer.new()
+    canvas.name = "MainMenuLayer"
+    add_child(canvas)
+
+    menu_root = Control.new()
+    menu_root.name = "MainMenu"
+    menu_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    canvas.add_child(menu_root)
+
+    var background = ColorRect.new()
+    background.color = Color(0.015, 0.035, 0.07, 0.94)
+    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    background.mouse_filter = Control.MOUSE_FILTER_STOP
+    menu_root.add_child(background)
+
+    var accent = ColorRect.new()
+    accent.color = Color(0.9, 0.12, 0.08, 1.0)
+    accent.anchor_left = 0.0
+    accent.anchor_right = 1.0
+    accent.anchor_top = 0.0
+    accent.anchor_bottom = 0.0
+    accent.offset_bottom = 7
+    menu_root.add_child(accent)
+
+    menu_stack = VBoxContainer.new()
+    menu_stack.anchor_left = 0.12
+    menu_stack.anchor_right = 0.88
+    menu_stack.anchor_top = 0.10
+    menu_stack.anchor_bottom = 0.91
+    menu_stack.add_theme_constant_override("separation", 12)
+    menu_root.add_child(menu_stack)
+
+    show_main_menu()
+
+func clear_menu():
+    for child in menu_stack.get_children():
+        menu_stack.remove_child(child)
+        child.queue_free()
+
+func add_menu_title(main_text: String, subtitle: String):
+    var title = Label.new()
+    title.text = main_text
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 34)
+    title.add_theme_color_override("font_color", Color(1.0, 0.88, 0.65))
+    menu_stack.add_child(title)
+
+    var sub = Label.new()
+    sub.text = subtitle
+    sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    sub.add_theme_font_size_override("font_size", 15)
+    sub.add_theme_color_override("font_color", Color(0.7, 0.82, 0.95))
+    menu_stack.add_child(sub)
+
+    var spacer = Control.new()
+    spacer.custom_minimum_size.y = 8
+    menu_stack.add_child(spacer)
+
+func add_menu_button(button_text: String, callback: Callable):
+    var button = Button.new()
+    button.text = button_text
+    button.custom_minimum_size = Vector2(0, 48)
+    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    button.add_theme_font_size_override("font_size", 19)
+
+    var normal = StyleBoxFlat.new()
+    normal.bg_color = Color(0.08, 0.18, 0.29, 1.0)
+    normal.corner_radius_top_left = 9
+    normal.corner_radius_top_right = 9
+    normal.corner_radius_bottom_left = 9
+    normal.corner_radius_bottom_right = 9
+    normal.border_width_left = 2
+    normal.border_width_right = 2
+    normal.border_width_top = 2
+    normal.border_width_bottom = 2
+    normal.border_color = Color(0.25, 0.55, 0.78)
+
+    var hover = normal.duplicate()
+    hover.bg_color = Color(0.14, 0.32, 0.48, 1.0)
+
+    button.add_theme_stylebox_override("normal", normal)
+    button.add_theme_stylebox_override("hover", hover)
+    button.add_theme_stylebox_override("pressed", hover)
+    button.add_theme_color_override("font_color", Color.WHITE)
+    button.pressed.connect(callback)
+    menu_stack.add_child(button)
+
+func show_main_menu():
+    clear_menu()
+    add_menu_title("MH BUS SIMULATOR", "REALISTIC BUS DRIVING EXPERIENCE")
+
+    add_menu_button("▶   PLAY", _on_play_pressed)
+    add_menu_button("GARAGE", _on_garage_pressed)
+    add_menu_button("MAP SELECT", _on_map_select_pressed)
+    add_menu_button("SETTINGS", _on_settings_pressed)
+    add_menu_button("EXIT", _on_exit_pressed)
+
+    var footer = Label.new()
+    footer.text = "BANGLADESH • OPEN WORLD PROJECT"
+    footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    footer.add_theme_font_size_override("font_size", 12)
+    footer.add_theme_color_override("font_color", Color(0.55, 0.7, 0.82))
+    menu_stack.add_child(footer)
+
+func show_info_page(page_title: String, description: String):
+    clear_menu()
+    add_menu_title(page_title, description)
+
+    var info = Label.new()
+    info.text = "This section is planned for a future update."
+    info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    info.add_theme_font_size_override("font_size", 17)
+    info.add_theme_color_override("font_color", Color(0.85, 0.9, 1.0))
+    menu_stack.add_child(info)
+
+    var spacer = Control.new()
+    spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    menu_stack.add_child(spacer)
+
+    add_menu_button("BACK TO MAIN MENU", show_main_menu)
+
+func _on_play_pressed():
+    driving_enabled = true
+    menu_root.visible = false
+
+func _on_garage_pressed():
+    show_info_page("GARAGE", "BUS COLLECTION AND CUSTOMIZATION")
+
+func _on_map_select_pressed():
+    show_info_page("MAP SELECT", "BANGLADESH • INDIA • WORLD")
+
+func _on_settings_pressed():
+    show_info_page("SETTINGS", "GRAPHICS • AUDIO • CONTROLS")
+
+func _on_exit_pressed():
+    get_tree().quit()
+
 func _physics_process(delta):
-    if bus == null:
+    if bus == null or not driving_enabled:
         return
 
     var throttle = Input.get_action_strength("accelerate")
