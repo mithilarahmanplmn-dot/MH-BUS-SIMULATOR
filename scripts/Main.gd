@@ -8,6 +8,13 @@ var passenger_camera: Camera3D
 var reverse_camera: Camera3D
 var camera_button: Button
 
+# Work 15: Reclining passenger seats
+var seat_backrest_pivots: Array[Node3D] = []
+var seat_legrest_pivots: Array[Node3D] = []
+var selected_seat_index: int = 0
+var seat_controls_panel: Control
+var seat_status_label: Label
+
 const CAMERA_THIRD_PERSON = 0
 const CAMERA_COCKPIT = 1
 const CAMERA_PASSENGER = 2
@@ -358,26 +365,17 @@ func create_bus_interior():
         Vector3(0.78, 1.0, 0.20),
         Color(0.10, 0.12, 0.15))
 
-    # Passenger seats on both sides
+    # Work 15: Six individual reclining passenger seats
+    seat_backrest_pivots.clear()
+    seat_legrest_pivots.clear()
+
     for side in [-1.0, 1.0]:
         for row in range(3):
             var seat_z = -0.25 + row * 1.45
             var seat_x = side * 0.72
-
-            make_box(bus, "PassengerSeatCushion",
-                Vector3(seat_x, 0.78, seat_z),
-                Vector3(0.82, 0.18, 0.88),
-                Color(0.12, 0.19, 0.27))
-
-            make_box(bus, "PassengerSeatBack",
-                Vector3(seat_x, 1.28, seat_z + 0.34),
-                Vector3(0.82, 0.95, 0.18),
-                Color(0.10, 0.16, 0.23))
-
-            make_box(bus, "SeatHeadrest",
-                Vector3(seat_x, 1.83, seat_z + 0.34),
-                Vector3(0.48, 0.22, 0.15),
-                Color(0.16, 0.22, 0.29))
+            _create_reclining_passenger_seat(
+                seat_x, seat_z, seat_backrest_pivots.size() + 1
+            )
 
     # Interior handrails
     for x in [-0.48, 0.48]:
@@ -406,6 +404,154 @@ func create_bus_interior():
         Vector3(0, 2.0, -2.0),
         Vector3(2.35, 1.9, 0.08),
         Color(0.20, 0.22, 0.25))
+
+
+func _create_reclining_passenger_seat(
+        seat_x: float, seat_z: float, seat_number: int):
+    var seat_name = "PassengerSeat" + str(seat_number)
+
+    make_box(bus, seat_name + "Cushion",
+        Vector3(seat_x, 0.78, seat_z),
+        Vector3(0.82, 0.18, 0.88),
+        Color(0.12, 0.19, 0.27))
+
+    make_box(bus, seat_name + "CushionPad",
+        Vector3(seat_x, 0.88, seat_z),
+        Vector3(0.68, 0.035, 0.72),
+        Color(0.19, 0.27, 0.36))
+
+    var back_pivot = Node3D.new()
+    back_pivot.name = seat_name + "BackrestPivot"
+    back_pivot.position = Vector3(seat_x, 0.98, seat_z + 0.30)
+    bus.add_child(back_pivot)
+
+    make_box(back_pivot, "Backrest",
+        Vector3(0, 0.32, 0.04),
+        Vector3(0.82, 0.88, 0.18),
+        Color(0.12, 0.19, 0.27))
+
+    make_box(back_pivot, "BackrestPadding",
+        Vector3(0, 0.32, -0.065),
+        Vector3(0.68, 0.72, 0.045),
+        Color(0.18, 0.25, 0.33))
+
+    make_box(back_pivot, "Headrest",
+        Vector3(0, 0.82, 0.04),
+        Vector3(0.48, 0.22, 0.16),
+        Color(0.16, 0.22, 0.29))
+
+    seat_backrest_pivots.append(back_pivot)
+
+    for arm_side in [-1.0, 1.0]:
+        make_box(bus, seat_name + "Armrest",
+            Vector3(seat_x + arm_side * 0.47, 0.96, seat_z + 0.02),
+            Vector3(0.12, 0.12, 0.72),
+            Color(0.08, 0.10, 0.13))
+
+    var leg_pivot = Node3D.new()
+    leg_pivot.name = seat_name + "LegRestPivot"
+    leg_pivot.position = Vector3(seat_x, 0.72, seat_z - 0.40)
+    bus.add_child(leg_pivot)
+
+    make_box(leg_pivot, "LegRest",
+        Vector3(0, -0.02, -0.25),
+        Vector3(0.64, 0.13, 0.50),
+        Color(0.13, 0.20, 0.28))
+
+    seat_legrest_pivots.append(leg_pivot)
+
+
+func _create_seat_controls(parent: CanvasLayer):
+    seat_controls_panel = VBoxContainer.new()
+    seat_controls_panel.name = "RecliningSeatControls"
+    seat_controls_panel.anchor_left = 0.0
+    seat_controls_panel.anchor_right = 0.0
+    seat_controls_panel.anchor_top = 1.0
+    seat_controls_panel.anchor_bottom = 1.0
+    seat_controls_panel.offset_left = 18
+    seat_controls_panel.offset_right = 238
+    seat_controls_panel.offset_top = -245
+    seat_controls_panel.offset_bottom = -15
+    seat_controls_panel.add_theme_constant_override("separation", 4)
+    parent.add_child(seat_controls_panel)
+
+    var title = Label.new()
+    title.text = "PASSENGER SEAT CONTROL"
+    title.add_theme_font_size_override("font_size", 13)
+    seat_controls_panel.add_child(title)
+
+    seat_status_label = Label.new()
+    seat_controls_panel.add_child(seat_status_label)
+
+    _add_seat_control_button(seat_controls_panel, "PREVIOUS SEAT",
+        Callable(self, "_change_selected_seat").bind(-1))
+    _add_seat_control_button(seat_controls_panel, "NEXT SEAT",
+        Callable(self, "_change_selected_seat").bind(1))
+    _add_seat_control_button(seat_controls_panel, "RECLINE BACKREST +",
+        Callable(self, "_adjust_seat_backrest").bind(5.0))
+    _add_seat_control_button(seat_controls_panel, "RAISE BACKREST -",
+        Callable(self, "_adjust_seat_backrest").bind(-5.0))
+    _add_seat_control_button(seat_controls_panel, "TOGGLE LEG REST",
+        Callable(self, "_adjust_seat_legrest"))
+
+    seat_controls_panel.visible = false
+    _update_seat_controls()
+
+
+func _add_seat_control_button(
+        parent: Control, button_text: String, callback: Callable):
+    var button = Button.new()
+    button.text = button_text
+    button.custom_minimum_size = Vector2(210, 30)
+    button.add_theme_font_size_override("font_size", 12)
+    button.pressed.connect(callback)
+    parent.add_child(button)
+
+
+func _change_selected_seat(direction: int):
+    if seat_backrest_pivots.is_empty():
+        return
+
+    selected_seat_index = (
+        selected_seat_index + direction + seat_backrest_pivots.size()
+    ) % seat_backrest_pivots.size()
+
+    _update_seat_controls()
+
+
+func _adjust_seat_backrest(amount: float):
+    if selected_seat_index >= seat_backrest_pivots.size():
+        return
+
+    var pivot = seat_backrest_pivots[selected_seat_index]
+    pivot.rotation.x = clampf(
+        pivot.rotation.x + deg_to_rad(amount),
+        0.0, deg_to_rad(30.0)
+    )
+
+    _update_seat_controls()
+
+
+func _adjust_seat_legrest():
+    if selected_seat_index >= seat_legrest_pivots.size():
+        return
+
+    var pivot = seat_legrest_pivots[selected_seat_index]
+    if pivot.rotation.x < deg_to_rad(45.0):
+        pivot.rotation.x = deg_to_rad(60.0)
+    else:
+        pivot.rotation.x = 0.0
+
+
+func _update_seat_controls():
+    if seat_status_label == null:
+        return
+
+    seat_status_label.text = (
+        "SELECTED SEAT: " + str(selected_seat_index + 1)
+        + " / " + str(seat_backrest_pivots.size())
+    )
+
 
 func make_cylinder(parent: Node3D, object_name: String,
         radius: float, height: float, color: Color,
@@ -476,6 +622,7 @@ func create_camera():
     camera_button.pressed.connect(_cycle_camera_mode)
     camera_layer.add_child(camera_button)
     camera_button.visible = false
+    _create_seat_controls(camera_layer)
 
 
 func _make_bus_camera(camera_name: String, camera_position: Vector3,
@@ -526,6 +673,11 @@ func _set_camera_mode(new_mode: int, remember: bool = true):
             camera_button.text = "CAMERA: REVERSE"
 
     camera.make_current()
+
+    if seat_controls_panel != null:
+        seat_controls_panel.visible = (
+            new_mode == CAMERA_PASSENGER and driving_enabled
+        )
 
 func create_main_menu():
     var canvas = CanvasLayer.new()
@@ -653,6 +805,8 @@ func show_info_page(page_title: String, description: String):
 func _on_play_pressed():
     driving_enabled = true
     menu_root.visible = false
+    if seat_controls_panel != null:
+        seat_controls_panel.visible = (camera_mode == CAMERA_PASSENGER)
 
 func _on_garage_pressed():
     show_info_page("GARAGE", "BUS COLLECTION AND CUSTOMIZATION")
