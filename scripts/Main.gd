@@ -935,11 +935,33 @@ func _on_country_selected(country: Dictionary):
     show_country_details()
 
 
+func _get_country_map_data(country_code: String) -> Dictionary:
+    var file = FileAccess.open(
+        "res://scripts/data/map_catalog.json",
+        FileAccess.READ
+    )
+
+    if file == null:
+        return {}
+
+    var parsed = JSON.parse_string(file.get_as_text())
+
+    if not parsed is Array:
+        return {}
+
+    for item in parsed:
+        if str(item.get("country_code", "")) == country_code:
+            return item
+
+    return {}
+
+
 func show_country_details():
     clear_menu()
 
     var country_name = str(selected_country.get("name", "Unknown"))
     var country_code = str(selected_country.get("code", "--"))
+    var map_data = _get_country_map_data(country_code)
 
     add_menu_title(
         country_name.to_upper(),
@@ -947,13 +969,19 @@ func show_country_details():
     )
 
     var details = Label.new()
-    details.text = (
-        "WORLD MAP\n\n"
-        + "QUALITY: HIGH QUALITY TARGET\n"
-        + "MAP PACK TARGET: UP TO 20 MB\n"
-        + "STATUS: NOT INSTALLED\n\n"
-        + "Map content will be added in a future update."
-    )
+
+    if map_data.is_empty():
+        details.text = "MAP CATALOG DATA NOT FOUND"
+    else:
+        details.text = (
+            "WORLD MAP\n\n"
+            + "MAP ID: " + str(map_data.get("map_id", "N/A")) + "\n"
+            + "VERSION: " + str(map_data.get("version", "N/A")) + "\n"
+            + "PACK SIZE TARGET: " + str(map_data.get("target_size_mb", 20)) + " MB\n"
+            + "STATUS: " + str(map_data.get("status", "unknown")).to_upper() + "\n\n"
+            + "MAP PACKAGE: NOT AVAILABLE YET"
+        )
+
     details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     details.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

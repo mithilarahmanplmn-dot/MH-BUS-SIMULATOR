@@ -1,0 +1,1757 @@
+[
+  {
+    "map_id": "MH_MAP_AF",
+    "country_name": "Afghanistan",
+    "country_code": "AF",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AF/"
+  },
+  {
+    "map_id": "MH_MAP_AL",
+    "country_name": "Albania",
+    "country_code": "AL",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AL/"
+  },
+  {
+    "map_id": "MH_MAP_DZ",
+    "country_name": "Algeria",
+    "country_code": "DZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/DZ/"
+  },
+  {
+    "map_id": "MH_MAP_AD",
+    "country_name": "Andorra",
+    "country_code": "AD",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AD/"
+  },
+  {
+    "map_id": "MH_MAP_AO",
+    "country_name": "Angola",
+    "country_code": "AO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AO/"
+  },
+  {
+    "map_id": "MH_MAP_AG",
+    "country_name": "Antigua and Barbuda",
+    "country_code": "AG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AG/"
+  },
+  {
+    "map_id": "MH_MAP_AR",
+    "country_name": "Argentina",
+    "country_code": "AR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AR/"
+  },
+  {
+    "map_id": "MH_MAP_AM",
+    "country_name": "Armenia",
+    "country_code": "AM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AM/"
+  },
+  {
+    "map_id": "MH_MAP_AU",
+    "country_name": "Australia",
+    "country_code": "AU",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AU/"
+  },
+  {
+    "map_id": "MH_MAP_AT",
+    "country_name": "Austria",
+    "country_code": "AT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AT/"
+  },
+  {
+    "map_id": "MH_MAP_AZ",
+    "country_name": "Azerbaijan",
+    "country_code": "AZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AZ/"
+  },
+  {
+    "map_id": "MH_MAP_BS",
+    "country_name": "Bahamas",
+    "country_code": "BS",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BS/"
+  },
+  {
+    "map_id": "MH_MAP_BH",
+    "country_name": "Bahrain",
+    "country_code": "BH",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BH/"
+  },
+  {
+    "map_id": "MH_MAP_BD",
+    "country_name": "Bangladesh",
+    "country_code": "BD",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BD/"
+  },
+  {
+    "map_id": "MH_MAP_BB",
+    "country_name": "Barbados",
+    "country_code": "BB",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BB/"
+  },
+  {
+    "map_id": "MH_MAP_BY",
+    "country_name": "Belarus",
+    "country_code": "BY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BY/"
+  },
+  {
+    "map_id": "MH_MAP_BE",
+    "country_name": "Belgium",
+    "country_code": "BE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BE/"
+  },
+  {
+    "map_id": "MH_MAP_BZ",
+    "country_name": "Belize",
+    "country_code": "BZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BZ/"
+  },
+  {
+    "map_id": "MH_MAP_BJ",
+    "country_name": "Benin",
+    "country_code": "BJ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BJ/"
+  },
+  {
+    "map_id": "MH_MAP_BT",
+    "country_name": "Bhutan",
+    "country_code": "BT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BT/"
+  },
+  {
+    "map_id": "MH_MAP_BO",
+    "country_name": "Bolivia",
+    "country_code": "BO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BO/"
+  },
+  {
+    "map_id": "MH_MAP_BA",
+    "country_name": "Bosnia and Herzegovina",
+    "country_code": "BA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BA/"
+  },
+  {
+    "map_id": "MH_MAP_BW",
+    "country_name": "Botswana",
+    "country_code": "BW",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BW/"
+  },
+  {
+    "map_id": "MH_MAP_BR",
+    "country_name": "Brazil",
+    "country_code": "BR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BR/"
+  },
+  {
+    "map_id": "MH_MAP_BN",
+    "country_name": "Brunei",
+    "country_code": "BN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BN/"
+  },
+  {
+    "map_id": "MH_MAP_BG",
+    "country_name": "Bulgaria",
+    "country_code": "BG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BG/"
+  },
+  {
+    "map_id": "MH_MAP_BF",
+    "country_name": "Burkina Faso",
+    "country_code": "BF",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BF/"
+  },
+  {
+    "map_id": "MH_MAP_BI",
+    "country_name": "Burundi",
+    "country_code": "BI",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/BI/"
+  },
+  {
+    "map_id": "MH_MAP_CV",
+    "country_name": "Cabo Verde",
+    "country_code": "CV",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CV/"
+  },
+  {
+    "map_id": "MH_MAP_KH",
+    "country_name": "Cambodia",
+    "country_code": "KH",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KH/"
+  },
+  {
+    "map_id": "MH_MAP_CM",
+    "country_name": "Cameroon",
+    "country_code": "CM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CM/"
+  },
+  {
+    "map_id": "MH_MAP_CA",
+    "country_name": "Canada",
+    "country_code": "CA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CA/"
+  },
+  {
+    "map_id": "MH_MAP_CF",
+    "country_name": "Central African Republic",
+    "country_code": "CF",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CF/"
+  },
+  {
+    "map_id": "MH_MAP_TD",
+    "country_name": "Chad",
+    "country_code": "TD",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TD/"
+  },
+  {
+    "map_id": "MH_MAP_CL",
+    "country_name": "Chile",
+    "country_code": "CL",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CL/"
+  },
+  {
+    "map_id": "MH_MAP_CN",
+    "country_name": "China",
+    "country_code": "CN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CN/"
+  },
+  {
+    "map_id": "MH_MAP_CO",
+    "country_name": "Colombia",
+    "country_code": "CO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CO/"
+  },
+  {
+    "map_id": "MH_MAP_KM",
+    "country_name": "Comoros",
+    "country_code": "KM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KM/"
+  },
+  {
+    "map_id": "MH_MAP_CG",
+    "country_name": "Congo",
+    "country_code": "CG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CG/"
+  },
+  {
+    "map_id": "MH_MAP_CR",
+    "country_name": "Costa Rica",
+    "country_code": "CR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CR/"
+  },
+  {
+    "map_id": "MH_MAP_HR",
+    "country_name": "Croatia",
+    "country_code": "HR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/HR/"
+  },
+  {
+    "map_id": "MH_MAP_CU",
+    "country_name": "Cuba",
+    "country_code": "CU",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CU/"
+  },
+  {
+    "map_id": "MH_MAP_CY",
+    "country_name": "Cyprus",
+    "country_code": "CY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CY/"
+  },
+  {
+    "map_id": "MH_MAP_CZ",
+    "country_name": "Czechia",
+    "country_code": "CZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CZ/"
+  },
+  {
+    "map_id": "MH_MAP_CI",
+    "country_name": "Côte d'Ivoire",
+    "country_code": "CI",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CI/"
+  },
+  {
+    "map_id": "MH_MAP_CD",
+    "country_name": "Democratic Republic of the Congo",
+    "country_code": "CD",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CD/"
+  },
+  {
+    "map_id": "MH_MAP_DK",
+    "country_name": "Denmark",
+    "country_code": "DK",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/DK/"
+  },
+  {
+    "map_id": "MH_MAP_DJ",
+    "country_name": "Djibouti",
+    "country_code": "DJ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/DJ/"
+  },
+  {
+    "map_id": "MH_MAP_DM",
+    "country_name": "Dominica",
+    "country_code": "DM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/DM/"
+  },
+  {
+    "map_id": "MH_MAP_DO",
+    "country_name": "Dominican Republic",
+    "country_code": "DO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/DO/"
+  },
+  {
+    "map_id": "MH_MAP_EC",
+    "country_name": "Ecuador",
+    "country_code": "EC",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/EC/"
+  },
+  {
+    "map_id": "MH_MAP_EG",
+    "country_name": "Egypt",
+    "country_code": "EG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/EG/"
+  },
+  {
+    "map_id": "MH_MAP_SV",
+    "country_name": "El Salvador",
+    "country_code": "SV",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SV/"
+  },
+  {
+    "map_id": "MH_MAP_GQ",
+    "country_name": "Equatorial Guinea",
+    "country_code": "GQ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GQ/"
+  },
+  {
+    "map_id": "MH_MAP_ER",
+    "country_name": "Eritrea",
+    "country_code": "ER",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ER/"
+  },
+  {
+    "map_id": "MH_MAP_EE",
+    "country_name": "Estonia",
+    "country_code": "EE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/EE/"
+  },
+  {
+    "map_id": "MH_MAP_SZ",
+    "country_name": "Eswatini",
+    "country_code": "SZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SZ/"
+  },
+  {
+    "map_id": "MH_MAP_ET",
+    "country_name": "Ethiopia",
+    "country_code": "ET",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ET/"
+  },
+  {
+    "map_id": "MH_MAP_FJ",
+    "country_name": "Fiji",
+    "country_code": "FJ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/FJ/"
+  },
+  {
+    "map_id": "MH_MAP_FI",
+    "country_name": "Finland",
+    "country_code": "FI",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/FI/"
+  },
+  {
+    "map_id": "MH_MAP_FR",
+    "country_name": "France",
+    "country_code": "FR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/FR/"
+  },
+  {
+    "map_id": "MH_MAP_GA",
+    "country_name": "Gabon",
+    "country_code": "GA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GA/"
+  },
+  {
+    "map_id": "MH_MAP_GM",
+    "country_name": "Gambia",
+    "country_code": "GM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GM/"
+  },
+  {
+    "map_id": "MH_MAP_GE",
+    "country_name": "Georgia",
+    "country_code": "GE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GE/"
+  },
+  {
+    "map_id": "MH_MAP_DE",
+    "country_name": "Germany",
+    "country_code": "DE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/DE/"
+  },
+  {
+    "map_id": "MH_MAP_GH",
+    "country_name": "Ghana",
+    "country_code": "GH",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GH/"
+  },
+  {
+    "map_id": "MH_MAP_GR",
+    "country_name": "Greece",
+    "country_code": "GR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GR/"
+  },
+  {
+    "map_id": "MH_MAP_GD",
+    "country_name": "Grenada",
+    "country_code": "GD",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GD/"
+  },
+  {
+    "map_id": "MH_MAP_GT",
+    "country_name": "Guatemala",
+    "country_code": "GT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GT/"
+  },
+  {
+    "map_id": "MH_MAP_GN",
+    "country_name": "Guinea",
+    "country_code": "GN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GN/"
+  },
+  {
+    "map_id": "MH_MAP_GW",
+    "country_name": "Guinea-Bissau",
+    "country_code": "GW",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GW/"
+  },
+  {
+    "map_id": "MH_MAP_GY",
+    "country_name": "Guyana",
+    "country_code": "GY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GY/"
+  },
+  {
+    "map_id": "MH_MAP_HT",
+    "country_name": "Haiti",
+    "country_code": "HT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/HT/"
+  },
+  {
+    "map_id": "MH_MAP_HN",
+    "country_name": "Honduras",
+    "country_code": "HN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/HN/"
+  },
+  {
+    "map_id": "MH_MAP_HU",
+    "country_name": "Hungary",
+    "country_code": "HU",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/HU/"
+  },
+  {
+    "map_id": "MH_MAP_IS",
+    "country_name": "Iceland",
+    "country_code": "IS",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/IS/"
+  },
+  {
+    "map_id": "MH_MAP_IN",
+    "country_name": "India",
+    "country_code": "IN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/IN/"
+  },
+  {
+    "map_id": "MH_MAP_ID",
+    "country_name": "Indonesia",
+    "country_code": "ID",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ID/"
+  },
+  {
+    "map_id": "MH_MAP_IR",
+    "country_name": "Iran",
+    "country_code": "IR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/IR/"
+  },
+  {
+    "map_id": "MH_MAP_IQ",
+    "country_name": "Iraq",
+    "country_code": "IQ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/IQ/"
+  },
+  {
+    "map_id": "MH_MAP_IE",
+    "country_name": "Ireland",
+    "country_code": "IE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/IE/"
+  },
+  {
+    "map_id": "MH_MAP_IL",
+    "country_name": "Israel",
+    "country_code": "IL",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/IL/"
+  },
+  {
+    "map_id": "MH_MAP_IT",
+    "country_name": "Italy",
+    "country_code": "IT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/IT/"
+  },
+  {
+    "map_id": "MH_MAP_JM",
+    "country_name": "Jamaica",
+    "country_code": "JM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/JM/"
+  },
+  {
+    "map_id": "MH_MAP_JP",
+    "country_name": "Japan",
+    "country_code": "JP",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/JP/"
+  },
+  {
+    "map_id": "MH_MAP_JO",
+    "country_name": "Jordan",
+    "country_code": "JO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/JO/"
+  },
+  {
+    "map_id": "MH_MAP_KZ",
+    "country_name": "Kazakhstan",
+    "country_code": "KZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KZ/"
+  },
+  {
+    "map_id": "MH_MAP_KE",
+    "country_name": "Kenya",
+    "country_code": "KE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KE/"
+  },
+  {
+    "map_id": "MH_MAP_KI",
+    "country_name": "Kiribati",
+    "country_code": "KI",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KI/"
+  },
+  {
+    "map_id": "MH_MAP_KW",
+    "country_name": "Kuwait",
+    "country_code": "KW",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KW/"
+  },
+  {
+    "map_id": "MH_MAP_KG",
+    "country_name": "Kyrgyzstan",
+    "country_code": "KG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KG/"
+  },
+  {
+    "map_id": "MH_MAP_LA",
+    "country_name": "Laos",
+    "country_code": "LA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LA/"
+  },
+  {
+    "map_id": "MH_MAP_LV",
+    "country_name": "Latvia",
+    "country_code": "LV",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LV/"
+  },
+  {
+    "map_id": "MH_MAP_LB",
+    "country_name": "Lebanon",
+    "country_code": "LB",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LB/"
+  },
+  {
+    "map_id": "MH_MAP_LS",
+    "country_name": "Lesotho",
+    "country_code": "LS",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LS/"
+  },
+  {
+    "map_id": "MH_MAP_LR",
+    "country_name": "Liberia",
+    "country_code": "LR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LR/"
+  },
+  {
+    "map_id": "MH_MAP_LY",
+    "country_name": "Libya",
+    "country_code": "LY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LY/"
+  },
+  {
+    "map_id": "MH_MAP_LI",
+    "country_name": "Liechtenstein",
+    "country_code": "LI",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LI/"
+  },
+  {
+    "map_id": "MH_MAP_LT",
+    "country_name": "Lithuania",
+    "country_code": "LT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LT/"
+  },
+  {
+    "map_id": "MH_MAP_LU",
+    "country_name": "Luxembourg",
+    "country_code": "LU",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LU/"
+  },
+  {
+    "map_id": "MH_MAP_MG",
+    "country_name": "Madagascar",
+    "country_code": "MG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MG/"
+  },
+  {
+    "map_id": "MH_MAP_MW",
+    "country_name": "Malawi",
+    "country_code": "MW",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MW/"
+  },
+  {
+    "map_id": "MH_MAP_MY",
+    "country_name": "Malaysia",
+    "country_code": "MY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MY/"
+  },
+  {
+    "map_id": "MH_MAP_MV",
+    "country_name": "Maldives",
+    "country_code": "MV",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MV/"
+  },
+  {
+    "map_id": "MH_MAP_ML",
+    "country_name": "Mali",
+    "country_code": "ML",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ML/"
+  },
+  {
+    "map_id": "MH_MAP_MT",
+    "country_name": "Malta",
+    "country_code": "MT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MT/"
+  },
+  {
+    "map_id": "MH_MAP_MH",
+    "country_name": "Marshall Islands",
+    "country_code": "MH",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MH/"
+  },
+  {
+    "map_id": "MH_MAP_MR",
+    "country_name": "Mauritania",
+    "country_code": "MR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MR/"
+  },
+  {
+    "map_id": "MH_MAP_MU",
+    "country_name": "Mauritius",
+    "country_code": "MU",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MU/"
+  },
+  {
+    "map_id": "MH_MAP_MX",
+    "country_name": "Mexico",
+    "country_code": "MX",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MX/"
+  },
+  {
+    "map_id": "MH_MAP_FM",
+    "country_name": "Micronesia",
+    "country_code": "FM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/FM/"
+  },
+  {
+    "map_id": "MH_MAP_MD",
+    "country_name": "Moldova",
+    "country_code": "MD",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MD/"
+  },
+  {
+    "map_id": "MH_MAP_MC",
+    "country_name": "Monaco",
+    "country_code": "MC",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MC/"
+  },
+  {
+    "map_id": "MH_MAP_MN",
+    "country_name": "Mongolia",
+    "country_code": "MN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MN/"
+  },
+  {
+    "map_id": "MH_MAP_ME",
+    "country_name": "Montenegro",
+    "country_code": "ME",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ME/"
+  },
+  {
+    "map_id": "MH_MAP_MA",
+    "country_name": "Morocco",
+    "country_code": "MA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MA/"
+  },
+  {
+    "map_id": "MH_MAP_MZ",
+    "country_name": "Mozambique",
+    "country_code": "MZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MZ/"
+  },
+  {
+    "map_id": "MH_MAP_MM",
+    "country_name": "Myanmar",
+    "country_code": "MM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MM/"
+  },
+  {
+    "map_id": "MH_MAP_NA",
+    "country_name": "Namibia",
+    "country_code": "NA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NA/"
+  },
+  {
+    "map_id": "MH_MAP_NR",
+    "country_name": "Nauru",
+    "country_code": "NR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NR/"
+  },
+  {
+    "map_id": "MH_MAP_NP",
+    "country_name": "Nepal",
+    "country_code": "NP",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NP/"
+  },
+  {
+    "map_id": "MH_MAP_NL",
+    "country_name": "Netherlands",
+    "country_code": "NL",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NL/"
+  },
+  {
+    "map_id": "MH_MAP_NZ",
+    "country_name": "New Zealand",
+    "country_code": "NZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NZ/"
+  },
+  {
+    "map_id": "MH_MAP_NI",
+    "country_name": "Nicaragua",
+    "country_code": "NI",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NI/"
+  },
+  {
+    "map_id": "MH_MAP_NE",
+    "country_name": "Niger",
+    "country_code": "NE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NE/"
+  },
+  {
+    "map_id": "MH_MAP_NG",
+    "country_name": "Nigeria",
+    "country_code": "NG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NG/"
+  },
+  {
+    "map_id": "MH_MAP_KP",
+    "country_name": "North Korea",
+    "country_code": "KP",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KP/"
+  },
+  {
+    "map_id": "MH_MAP_MK",
+    "country_name": "North Macedonia",
+    "country_code": "MK",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/MK/"
+  },
+  {
+    "map_id": "MH_MAP_NO",
+    "country_name": "Norway",
+    "country_code": "NO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/NO/"
+  },
+  {
+    "map_id": "MH_MAP_OM",
+    "country_name": "Oman",
+    "country_code": "OM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/OM/"
+  },
+  {
+    "map_id": "MH_MAP_PK",
+    "country_name": "Pakistan",
+    "country_code": "PK",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PK/"
+  },
+  {
+    "map_id": "MH_MAP_PW",
+    "country_name": "Palau",
+    "country_code": "PW",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PW/"
+  },
+  {
+    "map_id": "MH_MAP_PS",
+    "country_name": "Palestine",
+    "country_code": "PS",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PS/"
+  },
+  {
+    "map_id": "MH_MAP_PA",
+    "country_name": "Panama",
+    "country_code": "PA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PA/"
+  },
+  {
+    "map_id": "MH_MAP_PG",
+    "country_name": "Papua New Guinea",
+    "country_code": "PG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PG/"
+  },
+  {
+    "map_id": "MH_MAP_PY",
+    "country_name": "Paraguay",
+    "country_code": "PY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PY/"
+  },
+  {
+    "map_id": "MH_MAP_PE",
+    "country_name": "Peru",
+    "country_code": "PE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PE/"
+  },
+  {
+    "map_id": "MH_MAP_PH",
+    "country_name": "Philippines",
+    "country_code": "PH",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PH/"
+  },
+  {
+    "map_id": "MH_MAP_PL",
+    "country_name": "Poland",
+    "country_code": "PL",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PL/"
+  },
+  {
+    "map_id": "MH_MAP_PT",
+    "country_name": "Portugal",
+    "country_code": "PT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/PT/"
+  },
+  {
+    "map_id": "MH_MAP_QA",
+    "country_name": "Qatar",
+    "country_code": "QA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/QA/"
+  },
+  {
+    "map_id": "MH_MAP_RO",
+    "country_name": "Romania",
+    "country_code": "RO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/RO/"
+  },
+  {
+    "map_id": "MH_MAP_RU",
+    "country_name": "Russia",
+    "country_code": "RU",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/RU/"
+  },
+  {
+    "map_id": "MH_MAP_RW",
+    "country_name": "Rwanda",
+    "country_code": "RW",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/RW/"
+  },
+  {
+    "map_id": "MH_MAP_KN",
+    "country_name": "Saint Kitts and Nevis",
+    "country_code": "KN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KN/"
+  },
+  {
+    "map_id": "MH_MAP_LC",
+    "country_name": "Saint Lucia",
+    "country_code": "LC",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LC/"
+  },
+  {
+    "map_id": "MH_MAP_VC",
+    "country_name": "Saint Vincent and the Grenadines",
+    "country_code": "VC",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/VC/"
+  },
+  {
+    "map_id": "MH_MAP_WS",
+    "country_name": "Samoa",
+    "country_code": "WS",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/WS/"
+  },
+  {
+    "map_id": "MH_MAP_SM",
+    "country_name": "San Marino",
+    "country_code": "SM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SM/"
+  },
+  {
+    "map_id": "MH_MAP_ST",
+    "country_name": "Sao Tome and Principe",
+    "country_code": "ST",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ST/"
+  },
+  {
+    "map_id": "MH_MAP_SA",
+    "country_name": "Saudi Arabia",
+    "country_code": "SA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SA/"
+  },
+  {
+    "map_id": "MH_MAP_SN",
+    "country_name": "Senegal",
+    "country_code": "SN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SN/"
+  },
+  {
+    "map_id": "MH_MAP_RS",
+    "country_name": "Serbia",
+    "country_code": "RS",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/RS/"
+  },
+  {
+    "map_id": "MH_MAP_SC",
+    "country_name": "Seychelles",
+    "country_code": "SC",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SC/"
+  },
+  {
+    "map_id": "MH_MAP_SL",
+    "country_name": "Sierra Leone",
+    "country_code": "SL",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SL/"
+  },
+  {
+    "map_id": "MH_MAP_SG",
+    "country_name": "Singapore",
+    "country_code": "SG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SG/"
+  },
+  {
+    "map_id": "MH_MAP_SK",
+    "country_name": "Slovakia",
+    "country_code": "SK",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SK/"
+  },
+  {
+    "map_id": "MH_MAP_SI",
+    "country_name": "Slovenia",
+    "country_code": "SI",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SI/"
+  },
+  {
+    "map_id": "MH_MAP_SB",
+    "country_name": "Solomon Islands",
+    "country_code": "SB",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SB/"
+  },
+  {
+    "map_id": "MH_MAP_SO",
+    "country_name": "Somalia",
+    "country_code": "SO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SO/"
+  },
+  {
+    "map_id": "MH_MAP_ZA",
+    "country_name": "South Africa",
+    "country_code": "ZA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ZA/"
+  },
+  {
+    "map_id": "MH_MAP_KR",
+    "country_name": "South Korea",
+    "country_code": "KR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/KR/"
+  },
+  {
+    "map_id": "MH_MAP_SS",
+    "country_name": "South Sudan",
+    "country_code": "SS",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SS/"
+  },
+  {
+    "map_id": "MH_MAP_ES",
+    "country_name": "Spain",
+    "country_code": "ES",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ES/"
+  },
+  {
+    "map_id": "MH_MAP_LK",
+    "country_name": "Sri Lanka",
+    "country_code": "LK",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/LK/"
+  },
+  {
+    "map_id": "MH_MAP_SD",
+    "country_name": "Sudan",
+    "country_code": "SD",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SD/"
+  },
+  {
+    "map_id": "MH_MAP_SR",
+    "country_name": "Suriname",
+    "country_code": "SR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SR/"
+  },
+  {
+    "map_id": "MH_MAP_SE",
+    "country_name": "Sweden",
+    "country_code": "SE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SE/"
+  },
+  {
+    "map_id": "MH_MAP_CH",
+    "country_name": "Switzerland",
+    "country_code": "CH",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/CH/"
+  },
+  {
+    "map_id": "MH_MAP_SY",
+    "country_name": "Syria",
+    "country_code": "SY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/SY/"
+  },
+  {
+    "map_id": "MH_MAP_TJ",
+    "country_name": "Tajikistan",
+    "country_code": "TJ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TJ/"
+  },
+  {
+    "map_id": "MH_MAP_TZ",
+    "country_name": "Tanzania",
+    "country_code": "TZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TZ/"
+  },
+  {
+    "map_id": "MH_MAP_TH",
+    "country_name": "Thailand",
+    "country_code": "TH",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TH/"
+  },
+  {
+    "map_id": "MH_MAP_TL",
+    "country_name": "Timor-Leste",
+    "country_code": "TL",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TL/"
+  },
+  {
+    "map_id": "MH_MAP_TG",
+    "country_name": "Togo",
+    "country_code": "TG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TG/"
+  },
+  {
+    "map_id": "MH_MAP_TO",
+    "country_name": "Tonga",
+    "country_code": "TO",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TO/"
+  },
+  {
+    "map_id": "MH_MAP_TT",
+    "country_name": "Trinidad and Tobago",
+    "country_code": "TT",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TT/"
+  },
+  {
+    "map_id": "MH_MAP_TN",
+    "country_name": "Tunisia",
+    "country_code": "TN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TN/"
+  },
+  {
+    "map_id": "MH_MAP_TR",
+    "country_name": "Turkey",
+    "country_code": "TR",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TR/"
+  },
+  {
+    "map_id": "MH_MAP_TM",
+    "country_name": "Turkmenistan",
+    "country_code": "TM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TM/"
+  },
+  {
+    "map_id": "MH_MAP_TV",
+    "country_name": "Tuvalu",
+    "country_code": "TV",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/TV/"
+  },
+  {
+    "map_id": "MH_MAP_UG",
+    "country_name": "Uganda",
+    "country_code": "UG",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/UG/"
+  },
+  {
+    "map_id": "MH_MAP_UA",
+    "country_name": "Ukraine",
+    "country_code": "UA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/UA/"
+  },
+  {
+    "map_id": "MH_MAP_AE",
+    "country_name": "United Arab Emirates",
+    "country_code": "AE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/AE/"
+  },
+  {
+    "map_id": "MH_MAP_GB",
+    "country_name": "United Kingdom",
+    "country_code": "GB",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/GB/"
+  },
+  {
+    "map_id": "MH_MAP_US",
+    "country_name": "United States",
+    "country_code": "US",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/US/"
+  },
+  {
+    "map_id": "MH_MAP_UY",
+    "country_name": "Uruguay",
+    "country_code": "UY",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/UY/"
+  },
+  {
+    "map_id": "MH_MAP_UZ",
+    "country_name": "Uzbekistan",
+    "country_code": "UZ",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/UZ/"
+  },
+  {
+    "map_id": "MH_MAP_VU",
+    "country_name": "Vanuatu",
+    "country_code": "VU",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/VU/"
+  },
+  {
+    "map_id": "MH_MAP_VA",
+    "country_name": "Vatican City",
+    "country_code": "VA",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/VA/"
+  },
+  {
+    "map_id": "MH_MAP_VE",
+    "country_name": "Venezuela",
+    "country_code": "VE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/VE/"
+  },
+  {
+    "map_id": "MH_MAP_VN",
+    "country_name": "Vietnam",
+    "country_code": "VN",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/VN/"
+  },
+  {
+    "map_id": "MH_MAP_YE",
+    "country_name": "Yemen",
+    "country_code": "YE",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/YE/"
+  },
+  {
+    "map_id": "MH_MAP_ZM",
+    "country_name": "Zambia",
+    "country_code": "ZM",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ZM/"
+  },
+  {
+    "map_id": "MH_MAP_ZW",
+    "country_name": "Zimbabwe",
+    "country_code": "ZW",
+    "version": "1.0.0",
+    "target_size_mb": 20,
+    "status": "not_installed",
+    "package_path": "res://maps/ZW/"
+  }
+]
