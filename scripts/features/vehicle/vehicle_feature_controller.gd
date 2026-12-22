@@ -1,165 +1,147 @@
 extends Node
-class_name MHVehicleFeatureController
+class_name VehicleFeatureController
 
-signal vehicle_state_updated(state: Dictionary)
-signal damage_changed(damage_percent: float)
-signal warning_raised(message: String)
+signal speed_changed(value: float)
+signal fuel_changed(value: float)
+signal damage_changed(value: float)
+signal gear_changed(value: int)
+signal engine_state_changed(running: bool)
 
-const PHYSICS_SCRIPT = preload("res://scripts/features/vehicle/vehicle_physics.gd")
-const ENGINE_SCRIPT = preload("res://scripts/features/vehicle/engine_gearbox.gd")
-const SYSTEMS_SCRIPT = preload("res://scripts/features/vehicle/vehicle_systems.gd")
+const VehiclePhysics = preload("res://scripts/features/vehicle/vehicle_physics.gd")
+const EngineGearbox = preload("res://scripts/features/vehicle/engine_gearbox.gd")
+const VehicleSystems = preload("res://scripts/features/vehicle/vehicle_systems.gd")
 
-@export var damage_enabled := true
-@export_range(0.0, 100.0, 0.1) var damage_percent := 0.0
-@export var air_suspension_enabled := true
-@export_range(0.1, 2.0, 0.05) var suspension_height := 1.0
-@export_range(0.0, 1.0, 0.01) var wiper_rain_threshold := 0.12
+var physics
+var engine
+var systems
 
-var physics: Node
-var engine: Node
-var systems: RefCounted
-var _warning_cooldown := 0.0
-
+var engine_running := false
+var throttle := 0.0
+var steering := 0.0
+var brake := 0.0
+var damage_percent := 0.0
+var suspension_height := 1.0
+var rain_intensity := 0.0
+var wipers_enabled := false
+var headlights_enabled := false
+var high_beam := false
+var indicators_left := false
+var indicators_right := false
+var hazard_enabled := false
 
 func _ready() -> void:
-    physics = PHYSICS_SCRIPT.new()
-    engine = ENGINE_SCRIPT.new()
-    systems = SYSTEMS_SCRIPT.new()
+physics = VehiclePhysics.new()
+engine = EngineGearbox.new()
+systems = VehicleSystems.new()
 
+add_child(physics)
+add_child(engine)
+add_child(systems)
 
-func set_driver_controls(throttle: float, brake: float, steering: float) -> void:
-    var safe_throttle := clampf(throttle, 0.0, 1.0)
-    var safe_brake := clampf(brake, 0.0, 1.0)
-    var safe_steering := clampf(steering, -1.0, 1.0)
-    if damage_percent >= 95.0:
-        safe_throttle = minf(safe_throttle, 0.15)
-    if systems.fuel_liters <= 0.0 or not engine.engine_running:
-        safe_throttle = 0.0
-    physics.set_controls(safe_throttle, safe_brake, safe_steering)
-    engine.set_throttle(safe_throttle)
-    systems.set_throttle(safe_throttle)
-    systems.set_brake(safe_brake)
+func start_engine() -> void:
+if damage_percent >= 100.0:
+return
+engine_running = true
+engine_state_changed.emit(true)
 
+func stop_engine() -> void:
+engine_running = false
+throttle = 0.0
+engine_state_changed.emit(false)
 
-func set_drive_direction(direction: int) -> void:
-    physics.set_drive_direction(direction)
-
-
-func set_automatic_gearbox(enabled: bool) -> void:
-    engine.set_automatic(enabled)
-
+func set_driver_controls(
+throttle_value: float,
+steering_value: float,
+brake_value: float
+) -> void:
+throttle = clampf(throttle_value, 0.0, 1.0)
+steering = clampf(steering_value, -1.0, 1.0)
+brake = clampf(brake_value, 0.0, 1.0)
 
 func shift_up() -> void:
-    engine.shift_up()
-
+if engine != null and engine.gear < 6:
+engine.gear += 1
+gear_changed.emit(engine.gear)
 
 func shift_down() -> void:
-    engine.shift_down()
+if engine != null and engine.gear > -1:
+engine.gear -= 1
+gear_changed.emit(engine.gear)
 
-
-func select_neutral() -> void:
-    engine.set_neutral()
-    physics.set_drive_direction(0)
-
-
-func select_reverse() -> void:
-    engine.set_vehicle_speed(physics.speed_mps)
-    engine.set_reverse()
-    if engine.gear == -1:
-        physics.set_drive_direction(-1)
-
+func set_automatic_gearbox(enabled: bool) -> void:
+if engine != null:
+engine.automatic = enabled
 
 func set_parking_brake(enabled: bool) -> void:
-    systems.set_parking_brake(enabled)
-
+if systems != null:
+systems.parking_brake = enabled
 
 func set_rain_intensity(value: float) -> void:
-    systems.set_rain_intensity(value)
-    if value >= wiper_rain_threshold:
-        systems.set_wipers(true)
-
+rain_intensity = clampf(value, 0.0, 1.0)
+wipers_enabled = rain_intensity > 0.05
+if systems != null:
+systems.wipers_on = wipers_enabled
 
 func set_air_suspension_height(value: float) -> void:
-    if not air_suspension_enabled:
-        return
-    suspension_height = clampf(value, 0.75, 1.25)
-
+suspension_height = clampf(value, 0.7, 1.5)
 
 func apply_collision_damage(amount: float) -> void:
-    if not damage_enabled or amount <= 0.0:
-        return
-    damage_percent = clampf(damage_percent + amount, 0.0, 100.0)
-    damage_changed.emit(damage_percent)
-    if damage_percent >= 70.0:
-        warning_raised.emit("গাড়ির ক্ষতি বেশি—সার্ভিসিং প্রয়োজন।")
+damage_percent = clampf(damage_percent + amount, 0.0, 100.0)
+damage_changed.emit(damage_percent)
+if damage_percent >= 100.0:
+stop_engine()
 
+func repair_vehicle(amount: float) -> void:
+damage_percent = clampf(damage_percent - amount, 0.0, 100.0)
+damage_changed.emit(damage_percent)
 
-func repair_vehicle(amount: float = 100.0) -> void:
-    damage_percent = clampf(damage_percent - maxf(amount, 0.0), 0.0, 100.0)
-    damage_changed.emit(damage_percent)
+func refuel(amount: float) -> void:
+if systems == null:
+return
+systems.fuel_liters = minf(
+systems.fuel_capacity,
+systems.fuel_liters + maxf(amount, 0.0)
+)
+fuel_changed.emit(systems.fuel_liters)
 
+func set_headlights(enabled: bool) -> void:
+headlights_enabled = enabled
 
-func refuel(liters: float) -> void:
-    systems.refill_fuel(liters)
+func set_high_beam(enabled: bool) -> void:
+high_beam = enabled and headlights_enabled
 
+func set_left_indicator(enabled: bool) -> void:
+indicators_left = enabled
+if enabled:
+indicators_right = false
 
-func service_engine(coolant: float, oil: float) -> void:
-    systems.refill_coolant(coolant)
-    systems.refill_oil(oil)
+func set_right_indicator(enabled: bool) -> void:
+indicators_right = enabled
+if enabled:
+indicators_left = false
 
+func set_hazard(enabled: bool) -> void:
+hazard_enabled = enabled
+if enabled:
+indicators_left = false
+indicators_right = false
 
 func _physics_process(delta: float) -> void:
-    if delta <= 0.0:
-        return
+if not engine_running:
+return
+if physics == null or engine == null:
+return
 
-    _warning_cooldown = maxf(_warning_cooldown - delta, 0.0)
-    systems.set_vehicle_speed(physics.speed_mps)
-    systems.set_reverse_gear(engine.gear == -1)
-    systems.set_wheel_slip(absf(physics.steering) * absf(physics.speed_mps) * 0.02)
+if systems != null and systems.fuel_liters <= 0.0:
+stop_engine()
+return
 
-    systems.simulate_step(delta)
-    engine.set_vehicle_speed(physics.speed_mps)
-    engine.simulate_step(delta)
+physics.set_throttle(throttle)
+physics.set_steering(steering)
+physics.set_brake(brake)
 
-    var effective_throttle: float = physics.throttle
-    if systems.fuel_liters <= 0.0 or not engine.engine_running:
-        effective_throttle = 0.0
-    if systems.parking_brake:
-        effective_throttle = 0.0
+physics._physics_process(delta)
 
-    physics.set_controls(
-        effective_throttle,
-        maxf(systems.brake_force, 1.0 if systems.parking_brake else 0.0),
-        physics.steering
-    )
-    physics.simulate_step(delta)
-
-    if systems.engine_temperature >= 110.0 and _warning_cooldown <= 0.0:
-        warning_raised.emit("ইঞ্জিন অতিরিক্ত গরম—গতি কমিয়ে পরীক্ষা করুন।")
-        _warning_cooldown = 5.0
-    elif systems.fuel_liters <= 5.0 and _warning_cooldown <= 0.0:
-        warning_raised.emit("জ্বালানি কম—রিফুয়েল করুন।")
-        _warning_cooldown = 5.0
-
-    vehicle_state_updated.emit(get_state())
-
-
-func get_state() -> Dictionary:
-    return {
-        "physics": physics.get_state(),
-        "engine": engine.get_state(),
-        "systems": systems.get_state(),
-        "damage_percent": damage_percent,
-        "suspension_height": suspension_height,
-        "air_suspension_enabled": air_suspension_enabled
-    }
-
-
-func reset_vehicle() -> void:
-    physics.reset_physics()
-    engine.reset_system()
-    systems.reset_systems()
-    damage_percent = 0.0
-    suspension_height = 1.0
-    _warning_cooldown = 0.0
-    damage_changed.emit(damage_percent)
+speed_changed.emit(physics.get_speed_kmh())
+if systems != null:
+fuel_changed.emit(systems.fuel_liters)
