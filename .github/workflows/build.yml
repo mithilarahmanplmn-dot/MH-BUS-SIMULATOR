@@ -54,3 +54,6 @@ jobs:
 
       - name: Test Traffic AI
         run: godot --headless --path . --script res://tests/features/test_traffic_ai_systems.gd
+
+      - name: Test Vehicle Feature Controller
+        run: godot --headless --path . --script res://tests/features/test_vehicle_feature_controller.gd
