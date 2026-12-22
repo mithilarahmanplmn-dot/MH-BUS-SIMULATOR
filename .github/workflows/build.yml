@@ -2,14 +2,14 @@ name: MH BUS SIMULATOR Build Test
 
 on:
   push:
-    branches: [main]
+    branches: [main, code1-feature-development]
   pull_request:
     branches: [main]
   workflow_dispatch:
 
 jobs:
   validate:
-    name: Godot 4.8 Validation
+    name: Godot 4.8 Validation and Feature Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -36,3 +36,24 @@ jobs:
 
       - name: Run main scene
         run: godot --headless --path . --quit-after 5
+
+      - name: Test Vehicle Physics
+        run: godot --headless --path . --script res://tests/features/test_vehicle_physics.gd
+
+      - name: Test Engine Gearbox
+        run: godot --headless --path . --script res://tests/features/test_engine_gearbox.gd
+
+      - name: Test Vehicle Systems
+        run: godot --headless --path . --script res://tests/features/test_vehicle_systems.gd
+
+      - name: Test Interior Systems
+        run: godot --headless --path . --script res://tests/features/test_interior_systems.gd
+
+      - name: Test Passenger AI
+        run: godot --headless --path . --script res://tests/features/test_passenger_ai_systems.gd
+
+      - name: Test Traffic AI
+        run: godot --headless --path . --script res://tests/features/test_traffic_ai_systems.gd
+
+      - name: Test Vehicle Feature Controller
+        run: godot --headless --path . --script res://tests/features/test_vehicle_feature_controller.gd
